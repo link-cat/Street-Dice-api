@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameStatus {
+  ACTIVE
+  FINISHED
+  ABANDONED
+}
+
+enum PlayerType {
+  HUMAN
+  AI
+}
+
+enum Difficulty {
+  EASY
+  NORMAL
+  HARD
+}
+
+model Game {
+  id          String      @id @default(uuid())
+  status      GameStatus  @default(ACTIVE)
+  difficulty  Difficulty  @default(EASY)
+  currentTurn Int         @default(0)
+  currentState Json
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  players   Player[]
+  events    EventLog[]
+  snapshots Snapshot[]
+}
+
+model Player {
+  id        String     @id @default(uuid())
+  gameId    String
+  name      String
+  type      PlayerType
+  seat      Int
+  createdAt DateTime   @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, seat])
+  @@index([gameId])
+}
+
+model EventLog {
+  id            String   @id @default(uuid())
+  gameId         String
+  actorPlayerId  String?
+  turn           Int
+  actionType     String
+  payload        Json
+  createdAt      DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, createdAt])
+}
+
+model Snapshot {
+  id        String   @id @default(uuid())
+  gameId    String
+  version   Int
+  state     Json
+  createdAt DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, version])
+  @@index([gameId])
+}
