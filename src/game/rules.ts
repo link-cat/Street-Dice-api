@@ -1,21 +1,22 @@
 import { randomInt } from './rng';
 import { CardDef, GameState, PlayerState, PropertyDef, PropertyState, TileDef } from './types';
 
-export const START_BONUS = 200;
-export const BAIL_COST = 50;
+export const START_BONUS = 120;
+export const BAIL_COST = 140;
+export const TONTINE_REWARD = 150;
 
 export const CARD_DECK: CardDef[] = [
   {
-    id: 'card_gain_100',
-    label: 'Prime de quartier: +100',
+    id: 'card_gain_140',
+    label: 'Marche plein: +140',
     effect: 'GAIN_CASH',
-    amount: 100
+    amount: 140
   },
   {
-    id: 'card_pay_60',
-    label: 'Amende urbaine: -60',
+    id: 'card_pay_120',
+    label: 'Coupure ENEO: -120',
     effect: 'PAY_CASH',
-    amount: 60
+    amount: 120
   },
   {
     id: 'card_go_start',
@@ -31,93 +32,151 @@ export const CARD_DECK: CardDef[] = [
 
 const PROPERTY_DEFINITIONS: PropertyDef[] = [
   {
-    id: 'prop_old_town',
-    name: 'Old Town',
-    price: 120,
-    baseRent: 20,
-    upgradeCost: 80,
-    maxLevel: 3
-  },
-  {
-    id: 'prop_river_side',
-    name: 'River Side',
-    price: 160,
-    baseRent: 28,
-    upgradeCost: 90,
-    maxLevel: 3
-  },
-  {
-    id: 'prop_station_north',
-    name: 'Station North',
-    price: 200,
-    baseRent: 34,
-    upgradeCost: 110,
-    maxLevel: 3
-  },
-  {
-    id: 'prop_market_square',
-    name: 'Market Square',
-    price: 220,
-    baseRent: 38,
+    id: 'new-bell',
+    name: 'New-Bell (Dla)',
+    price: 180,
+    baseRent: 18,
     upgradeCost: 120,
     maxLevel: 3
   },
   {
-    id: 'prop_city_hall',
-    name: 'City Hall',
+    id: 'mokolo',
+    name: 'Mokolo (Yde)',
+    price: 200,
+    baseRent: 20,
+    upgradeCost: 120,
+    maxLevel: 3
+  },
+  {
+    id: 'deido',
+    name: 'Deido (Dla)',
+    price: 220,
+    baseRent: 22,
+    upgradeCost: 120,
+    maxLevel: 3
+  },
+  {
+    id: 'bonaberi',
+    name: 'Bonaberi (Dla)',
     price: 260,
-    baseRent: 44,
-    upgradeCost: 130,
+    baseRent: 26,
+    upgradeCost: 120,
+    maxLevel: 3
+  },
+  {
+    id: 'biyem-assi',
+    name: 'Biyem-Assi (Yde)',
+    price: 280,
+    baseRent: 28,
+    upgradeCost: 120,
+    maxLevel: 3
+  },
+  {
+    id: 'makepe',
+    name: 'Makepe (Dla)',
+    price: 300,
+    baseRent: 30,
+    upgradeCost: 120,
+    maxLevel: 3
+  },
+  {
+    id: 'bali',
+    name: 'Bali (Dla)',
+    price: 360,
+    baseRent: 36,
+    upgradeCost: 160,
+    maxLevel: 3
+  },
+  {
+    id: 'mvog-ada',
+    name: 'Mvog-Ada (Yde)',
+    price: 380,
+    baseRent: 38,
+    upgradeCost: 160,
+    maxLevel: 3
+  },
+  {
+    id: 'akwa',
+    name: 'Akwa (Dla)',
+    price: 420,
+    baseRent: 42,
+    upgradeCost: 160,
+    maxLevel: 3
+  },
+  {
+    id: 'bonamoussadi',
+    name: 'Bonamoussadi (Dla)',
+    price: 480,
+    baseRent: 48,
+    upgradeCost: 160,
+    maxLevel: 3
+  },
+  {
+    id: 'essos',
+    name: 'Essos (Yde)',
+    price: 520,
+    baseRent: 52,
+    upgradeCost: 160,
+    maxLevel: 3
+  },
+  {
+    id: 'tsinga',
+    name: 'Tsinga (Yde)',
+    price: 560,
+    baseRent: 56,
+    upgradeCost: 160,
+    maxLevel: 3
+  },
+  {
+    id: 'bastos',
+    name: 'Bastos (Yde)',
+    price: 700,
+    baseRent: 70,
+    upgradeCost: 300,
+    maxLevel: 3
+  },
+  {
+    id: 'bonapriso',
+    name: 'Bonapriso (Dla)',
+    price: 760,
+    baseRent: 76,
+    upgradeCost: 300,
     maxLevel: 3
   }
 ];
 
 export const BOARD_TILES: TileDef[] = [
   { id: 'start', index: 0, name: 'Depart', type: 'START' },
-  {
-    id: 'tile_old_town',
-    index: 1,
-    name: 'Old Town',
-    type: 'PROPERTY',
-    property: PROPERTY_DEFINITIONS[0]
-  },
-  { id: 'tile_card_1', index: 2, name: 'Carte', type: 'CARD' },
-  {
-    id: 'tile_river_side',
-    index: 3,
-    name: 'River Side',
-    type: 'PROPERTY',
-    property: PROPERTY_DEFINITIONS[1]
-  },
-  { id: 'tile_tax_1', index: 4, name: 'Taxe', type: 'TAX', taxAmount: 75 },
-  { id: 'tile_jail', index: 5, name: 'Prison', type: 'JAIL' },
-  {
-    id: 'tile_station_north',
-    index: 6,
-    name: 'Station North',
-    type: 'PROPERTY',
-    property: PROPERTY_DEFINITIONS[2]
-  },
-  { id: 'tile_card_2', index: 7, name: 'Carte', type: 'CARD' },
-  {
-    id: 'tile_market_square',
-    index: 8,
-    name: 'Market Square',
-    type: 'PROPERTY',
-    property: PROPERTY_DEFINITIONS[3]
-  },
-  { id: 'tile_free_parking', index: 9, name: 'Parking', type: 'FREE_PARKING' },
-  { id: 'tile_go_to_jail', index: 10, name: 'Allez en prison', type: 'GO_TO_JAIL' },
-  {
-    id: 'tile_city_hall',
-    index: 11,
-    name: 'City Hall',
-    type: 'PROPERTY',
-    property: PROPERTY_DEFINITIONS[4]
-  }
+  { id: 'new-bell', index: 1, name: 'New-Bell (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[0] },
+  { id: 'street-1', index: 2, name: 'Street', type: 'STREET_CARD' },
+  { id: 'mokolo', index: 3, name: 'Mokolo (Yde)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[1] },
+  { id: 'transport-1', index: 4, name: 'Carrefour / Embouteillage', type: 'TRANSPORT' },
+  { id: 'deido', index: 5, name: 'Deido (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[2] },
+  { id: 'tax-1', index: 6, name: 'Charges (scolarite/loyer)', type: 'TAX', taxAmount: 120 },
+  { id: 'bonaberi', index: 7, name: 'Bonaberi (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[3] },
+  { id: 'street-2', index: 8, name: 'Street', type: 'STREET_CARD' },
+  { id: 'biyem-assi', index: 9, name: 'Biyem-Assi (Yde)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[4] },
+  { id: 'transport-2', index: 10, name: 'Moto-taxi', type: 'TRANSPORT' },
+  { id: 'makepe', index: 11, name: 'Makepe (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[5] },
+  { id: 'tontine-1', index: 12, name: 'Tontine', type: 'TONTINE' },
+  { id: 'bali', index: 13, name: 'Bali (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[6] },
+  { id: 'street-3', index: 14, name: 'Street', type: 'STREET_CARD' },
+  { id: 'mvog-ada', index: 15, name: 'Mvog-Ada (Yde)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[7] },
+  { id: 'transport-3', index: 16, name: 'Taxi', type: 'TRANSPORT' },
+  { id: 'akwa', index: 17, name: 'Akwa (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[8] },
+  { id: 'tax-2', index: 18, name: 'Impots/Amende', type: 'TAX', taxAmount: 180 },
+  { id: 'bonamoussadi', index: 19, name: 'Bonamoussadi (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[9] },
+  { id: 'street-4', index: 20, name: 'Street', type: 'STREET_CARD' },
+  { id: 'essos', index: 21, name: 'Essos (Yde)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[10] },
+  { id: 'transport-4', index: 22, name: 'Rond-point / controle', type: 'TRANSPORT' },
+  { id: 'tsinga', index: 23, name: 'Tsinga (Yde)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[11] },
+  { id: 'tontine-2', index: 24, name: 'Tontine', type: 'TONTINE' },
+  { id: 'bastos', index: 25, name: 'Bastos (Yde)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[12] },
+  { id: 'police', index: 26, name: 'Commissariat', type: 'POLICE' },
+  { id: 'bonapriso', index: 27, name: 'Bonapriso (Dla)', type: 'PROPERTY', property: PROPERTY_DEFINITIONS[13] }
 ];
 
-const JAIL_INDEX = BOARD_TILES.findIndex((tile) => tile.type === 'JAIL');
+const JAIL_INDEX = BOARD_TILES.findIndex((tile) => tile.type === 'POLICE' || tile.type === 'JAIL');
 
 export interface UpgradeCheckResult {
   allowed: boolean;
@@ -140,7 +199,8 @@ export function buildInitialProperties(tiles: TileDef[]): Record<string, Propert
 }
 
 export function calculateRent(property: PropertyDef, level: number): number {
-  return property.baseRent + property.baseRent * level;
+  const multiplier = [1, 1.5, 2, 2.7][Math.max(0, Math.min(level, 3))] ?? 1;
+  return Math.round(property.baseRent * multiplier);
 }
 
 export function resolveTile(state: GameState, playerId: string): void {
@@ -189,8 +249,20 @@ export function resolveTile(state: GameState, playerId: string): void {
     return;
   }
 
-  if (tile.type === 'CARD') {
+  if (tile.type === 'CARD' || tile.type === 'STREET_CARD') {
     drawAndApplyCard(state, player);
+    return;
+  }
+
+  if (tile.type === 'TONTINE') {
+    player.cash += TONTINE_REWARD;
+    return;
+  }
+
+  if (tile.type === 'POLICE') {
+    player.inJail = true;
+    player.jailTurns = 1;
+    state.pendingDecision = null;
     return;
   }
 

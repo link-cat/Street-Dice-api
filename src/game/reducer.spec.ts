@@ -21,17 +21,23 @@ function buildState(): GameState {
 describe('applyAction', () => {
   it('handles BUY and updates owner + cash', () => {
     const state = buildState();
-    const propertyId = state.tiles[1].property?.id;
+    const property = state.tiles[1].property;
+    const propertyId = property?.id;
 
-    if (!propertyId) {
+    if (!propertyId || !property) {
       throw new Error('Test setup failed: property tile missing');
+    }
+
+    const humanBefore = state.players.find((player) => player.id === HUMAN_ID);
+    if (!humanBefore || !property) {
+      throw new Error('Test setup failed: human player or property missing');
     }
 
     state.pendingDecision = {
       type: 'BUY_OFFER',
       playerId: HUMAN_ID,
       propertyId,
-      price: 120
+      price: property.price
     };
 
     const next = applyAction(state, {
@@ -40,7 +46,7 @@ describe('applyAction', () => {
     });
 
     expect(next.properties[propertyId].ownerId).toBe(HUMAN_ID);
-    expect(next.players.find((player) => player.id === HUMAN_ID)?.cash).toBe(1580);
+    expect(next.players.find((player) => player.id === HUMAN_ID)?.cash).toBe(humanBefore.cash - property.price);
     expect(next.pendingDecision).toBeNull();
   });
 
@@ -62,9 +68,10 @@ describe('applyAction', () => {
 
   it('rejects ROLL while a buy decision is pending', () => {
     const state = buildState();
-    const propertyId = state.tiles[1].property?.id;
+    const property = state.tiles[1].property;
+    const propertyId = property?.id;
 
-    if (!propertyId) {
+    if (!propertyId || !property) {
       throw new Error('Test setup failed: property tile missing');
     }
 
@@ -72,7 +79,7 @@ describe('applyAction', () => {
       type: 'BUY_OFFER',
       playerId: HUMAN_ID,
       propertyId,
-      price: 120
+      price: property.price
     };
 
     expect(() => applyAction(state, { type: 'ROLL' })).toThrow(GameRuleError);
@@ -101,6 +108,6 @@ describe('applyAction', () => {
     const updated = next.players.find((player) => player.id === HUMAN_ID);
     expect(updated?.inJail).toBe(false);
     expect(updated?.jailTurns).toBe(0);
-    expect(updated?.cash).toBe(450);
+    expect(updated?.cash).toBe(360);
   });
 });

@@ -58,12 +58,12 @@ export function createInitialState(params: InitialStateParams): GameState {
 
 function startingCashByDifficulty(difficulty: DifficultyLevel): number {
   if (difficulty === 'EASY') {
-    return 1700;
+    return 1000;
   }
 
   if (difficulty === 'NORMAL') {
-    return 1500;
+    return 900;
   }
 
-  return 1300;
+  return 800;
 }

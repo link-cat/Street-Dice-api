@@ -9,6 +9,10 @@ export type TileType =
   | 'PROPERTY'
   | 'TAX'
   | 'CARD'
+  | 'STREET_CARD'
+  | 'TRANSPORT'
+  | 'TONTINE'
+  | 'POLICE'
   | 'JAIL'
   | 'GO_TO_JAIL'
   | 'FREE_PARKING';
