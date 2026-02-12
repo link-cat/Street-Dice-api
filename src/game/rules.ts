@@ -31,118 +31,20 @@ export const CARD_DECK: CardDef[] = [
 ];
 
 const PROPERTY_DEFINITIONS: PropertyDef[] = [
-  {
-    id: 'new-bell',
-    name: 'New-Bell (Dla)',
-    price: 180,
-    baseRent: 18,
-    upgradeCost: 120,
-    maxLevel: 3
-  },
-  {
-    id: 'mokolo',
-    name: 'Mokolo (Yde)',
-    price: 200,
-    baseRent: 20,
-    upgradeCost: 120,
-    maxLevel: 3
-  },
-  {
-    id: 'deido',
-    name: 'Deido (Dla)',
-    price: 220,
-    baseRent: 22,
-    upgradeCost: 120,
-    maxLevel: 3
-  },
-  {
-    id: 'bonaberi',
-    name: 'Bonaberi (Dla)',
-    price: 260,
-    baseRent: 26,
-    upgradeCost: 120,
-    maxLevel: 3
-  },
-  {
-    id: 'biyem-assi',
-    name: 'Biyem-Assi (Yde)',
-    price: 280,
-    baseRent: 28,
-    upgradeCost: 120,
-    maxLevel: 3
-  },
-  {
-    id: 'makepe',
-    name: 'Makepe (Dla)',
-    price: 300,
-    baseRent: 30,
-    upgradeCost: 120,
-    maxLevel: 3
-  },
-  {
-    id: 'bali',
-    name: 'Bali (Dla)',
-    price: 360,
-    baseRent: 36,
-    upgradeCost: 160,
-    maxLevel: 3
-  },
-  {
-    id: 'mvog-ada',
-    name: 'Mvog-Ada (Yde)',
-    price: 380,
-    baseRent: 38,
-    upgradeCost: 160,
-    maxLevel: 3
-  },
-  {
-    id: 'akwa',
-    name: 'Akwa (Dla)',
-    price: 420,
-    baseRent: 42,
-    upgradeCost: 160,
-    maxLevel: 3
-  },
-  {
-    id: 'bonamoussadi',
-    name: 'Bonamoussadi (Dla)',
-    price: 480,
-    baseRent: 48,
-    upgradeCost: 160,
-    maxLevel: 3
-  },
-  {
-    id: 'essos',
-    name: 'Essos (Yde)',
-    price: 520,
-    baseRent: 52,
-    upgradeCost: 160,
-    maxLevel: 3
-  },
-  {
-    id: 'tsinga',
-    name: 'Tsinga (Yde)',
-    price: 560,
-    baseRent: 56,
-    upgradeCost: 160,
-    maxLevel: 3
-  },
-  {
-    id: 'bastos',
-    name: 'Bastos (Yde)',
-    price: 700,
-    baseRent: 70,
-    upgradeCost: 300,
-    maxLevel: 3
-  },
-  {
-    id: 'bonapriso',
-    name: 'Bonapriso (Dla)',
-    price: 760,
-    baseRent: 76,
-    upgradeCost: 300,
-    maxLevel: 3
-  }
+  { id: 'new-bell', name: 'New-Bell (Dla)', price: 200, baseRent: 20, upgradeCost: 120, maxLevel: 3 },
+  { id: 'mokolo', name: 'Mokolo (Yde)', price: 280, baseRent: 28, upgradeCost: 120, maxLevel: 3 },
+  { id: 'deido', name: 'Deido (Dla)', price: 350, baseRent: 35, upgradeCost: 180, maxLevel: 3 },
+  { id: 'bonaberi', name: 'Bonaberi (Dla)', price: 180, baseRent: 18, upgradeCost: 120, maxLevel: 3 },
+  { id: 'biyem-assi', name: 'Biyem-Assi (Yde)', price: 450, baseRent: 45, upgradeCost: 180, maxLevel: 3 },
+  { id: 'makepe', name: 'Makepe (Dla)', price: 250, baseRent: 25, upgradeCost: 120, maxLevel: 3 },
+  { id: 'bali', name: 'Bali (Dla)', price: 520, baseRent: 52, upgradeCost: 180, maxLevel: 3 },
+  { id: 'mvog-ada', name: 'Mvog-Ada (Yde)', price: 220, baseRent: 22, upgradeCost: 120, maxLevel: 3 },
+  { id: 'akwa', name: 'Akwa (Dla)', price: 650, baseRent: 65, upgradeCost: 300, maxLevel: 3 },
+  { id: 'bonamoussadi', name: 'Bonamoussadi (Dla)', price: 500, baseRent: 50, upgradeCost: 180, maxLevel: 3 },
+  { id: 'essos', name: 'Essos (Yde)', price: 260, baseRent: 26, upgradeCost: 120, maxLevel: 3 },
+  { id: 'tsinga', name: 'Tsinga (Yde)', price: 290, baseRent: 29, upgradeCost: 120, maxLevel: 3 },
+  { id: 'bastos', name: 'Bastos (Yde)', price: 800, baseRent: 80, upgradeCost: 300, maxLevel: 3 },
+  { id: 'bonapriso', name: 'Bonapriso (Dla)', price: 750, baseRent: 75, upgradeCost: 300, maxLevel: 3 }
 ];
 
 export const BOARD_TILES: TileDef[] = [
